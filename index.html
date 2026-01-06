@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手机音乐站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        .music-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 400px;
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        
+        .music-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+        
+        .music-btn:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        #status {
+            margin-top: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="music-box">
+        <h1>🎶 我的音乐盒 🎶</h1>
+        <p>点击按钮播放你喜欢的音乐</p>
+        
+        <audio id="bgMusic">
+            <source src="music.mp3" type="audio/mpeg">
+            你的浏览器不支持音频播放
+        </audio>
+        
+        <br><br>
+        <button class="music-btn" onclick="playMusic()">▶️ 播放</button>
+        <button class="music-btn" onclick="pauseMusic()">⏸️ 暂停</button>
+        
+        <div id="status">等待播放...</div>
+    </div>
+    
+    <script>
+        const music = document.getElementById('bgMusic');
+        const statusText = document.getElementById('status');
+        
+        // 播放音乐
+        function playMusic() {
+            music.play()
+                .then(() => {
+                    statusText.innerHTML = "🎵 正在播放...";
+                    statusText.style.color = "#4CAF50";
+                })
+                .catch(error => {
+                    statusText.innerHTML = "⚠️ 需要点击页面后才能播放";
+                    statusText.style.color = "#ff9800";
+                });
+        }
+        
+        // 暂停音乐
+        function pauseMusic() {
+            music.pause();
+            statusText.innerHTML = "⏸️ 音乐已暂停";
+            statusText.style.color = "#f44336";
+        }
+        
+        // 自动尝试播放（可能被阻止）
+        window.onload = function() {
+            music.play().catch(() => {
+                console.log("自动播放被阻止，需要用户点击");
+            });
+        };
+        
+        // 音乐结束时的处理
+        music.onended = function() {
+            statusText.innerHTML = "✅ 播放完成";
+            statusText.style.color = "#2196F3";
+        };
+    </script>
+    
+</body>
+</html>
